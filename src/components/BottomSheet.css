@@ -1,0 +1,344 @@
+/* Inactive panel */
+.bottom-panel-inactive {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-color);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  padding: 24px 20px max(24px, var(--safe-area-bottom));
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.1);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inactive-title {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+.inactive-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.start-nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Active Navigation Panel (matching screenshot) */
+.bottom-nav-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 12px max(16px, var(--safe-area-bottom)) 12px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none; /* Let map clicks through where empty */
+}
+
+/* Speed Indicators Container */
+.speed-indicators {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  align-self: flex-start; /* Keep it on the left */
+  pointer-events: auto;
+  margin-left: 4px; /* match padding offset from edge */
+}
+
+/* Current Speed Meter */
+.speed-meter {
+  width: 48px;
+  height: 48px;
+  background-color: white;
+  border: 3px solid #1a73e8; /* Blue border looks cleaner, map-app style */
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.speed-meter-val {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: #202124;
+  font-family: Arial, sans-serif;
+}
+
+.speed-meter-unit {
+  font-size: 10px;
+  font-weight: 600;
+  color: #5f6368;
+  margin-top: -2px;
+}
+
+/* Floating speed limit sign */
+.speed-limit-sign {
+  width: 48px;
+  height: 56px;
+  background-color: white;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.speed-limit-title {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: black;
+  margin-top: 2px;
+  text-align: center;
+  line-height: 1;
+}
+
+.speed-limit-num {
+  font-size: 24px;
+  font-weight: 700;
+  color: black;
+  line-height: 1.1;
+  font-family: Arial, sans-serif;
+}
+
+/* Suggestion Banner */
+.suggestion-banner {
+  background-color: #e8f0fe;
+  border: 1px solid #1a73e8;
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  margin-bottom: 8px;
+  margin-left: 4px; /* match speed indicators */
+  transition: transform 0.1s ease;
+  z-index: 1001; /* Ensure it's above other elements */
+  align-self: flex-start; /* Keep to the left */
+  max-width: 90%; /* Prevent stretching too far on small screens */
+}
+
+.suggestion-banner:active {
+  transform: scale(0.98);
+}
+
+.suggestion-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.suggestion-text {
+  font-size: 13px;
+  color: #1a73e8;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* User Details Popup Overlay */
+.user-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+.user-popup-content {
+  background-color: white;
+  border-radius: 16px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  animation: popupSlideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popupSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.user-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.user-popup-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: #202124;
+}
+
+.convoy-details-popup {
+  width: 320px; /* Slightly wider for tabular data */
+}
+
+.convoy-table-container {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.convoy-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.convoy-table th {
+  font-size: 13px;
+  color: #5f6368;
+  font-weight: 500;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e8eaed;
+}
+
+.convoy-table td {
+  padding: 10px 0;
+  font-size: 15px;
+  color: #202124;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.convoy-table tr:last-child td {
+  border-bottom: none;
+}
+
+.me-row td {
+  font-weight: 600;
+  color: #1a73e8;
+}
+
+/* Main ETA container */
+.eta-container {
+  display: flex;
+  background-color: white;
+  border-radius: 20px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  pointer-events: auto;
+  border: 1px solid #f1f3f4;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eta-left-col {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.close-btn-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #dadce0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  cursor: pointer;
+}
+
+.eta-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.group-est-box {
+  border: 2px solid #efc133; /* screenshot yellow highlight */
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 15px;
+  margin-bottom: 2px;
+}
+
+.group-est-label {
+  font-weight: 700;
+  color: #202124;
+}
+
+.group-est-val {
+  font-weight: 700;
+  color: #202124;
+}
+
+.eta-time-label {
+  color: #1a73e8; /* screenshot has blue time inside yellow box, but we'll do blue */
+  font-size: 14px;
+  font-weight: 500;
+  padding-left: 6px;
+}
+
+.eta-right-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 12px;
+  border-left: 1px solid #f1f3f4;
+}
+
+.participant-time {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.part-name {
+  font-weight: 600;
+  color: #3c4043;
+}
+
+.part-val {
+  color: #3c4043;
+}
+
+.collab-btn {
+  background: transparent;
+  color: #1a73e8;
+  font-weight: 700;
+  font-size: 12px;
+  border: none;
+  cursor: pointer;
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}

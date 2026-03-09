@@ -1,0 +1,67 @@
+.floating-actions-container {
+  position: absolute;
+  right: 16px;
+  top: 140px; /* Below the top green box */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+  pointer-events: none; /* Let container pass clicks */
+}
+
+.fab-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: white;
+  border: 1px solid #f1f3f4;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  pointer-events: auto; /* enable click */
+  transition: background-color 0.2s;
+}
+
+.fab-btn:active {
+  background-color: #e8eaed;
+}
+
+@media (min-width: 768px) {
+  .floating-actions-container {
+    right: 32px;
+  }
+}
+
+.fab-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+}
+
+.fab-slide-out {
+  display: flex;
+  gap: 12px;
+  position: absolute;
+  right: calc(100% + 12px);
+  pointer-events: auto;
+  animation: slideInRight 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.mini-fab {
+  width: 40px;
+  height: 40px;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1.0);
+  }
+}
